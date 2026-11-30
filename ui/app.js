@@ -773,6 +773,11 @@
           <li><strong>Click Download save.</strong></li>
           <li><strong>When this page asks, hold the PS5 power button for about one second, then let go. It beeps after you let go.</strong></li>
         </ol>
+        <figure class="ps5-note">
+          <img src="art/ps5-cant-transfer.webp" alt="The PS5 screen Prepare for Data Transfer with the message Can’t transfer data, CE-112069-9" width="757" height="330" loading="lazy">
+          <figcaption><strong>Seeing “Can’t transfer data” (CE-112069-9) on the PS5? That’s normal.</strong>
+            <span>Press OK. Then open GTA VI, save your game, close the game, and come back here to continue with Download save.</span></figcaption>
+        </figure>
         <div class="row">${S.state.resumeDownload && !running() ? '<button class="btn primary" data-act="resume-download">Continue decrypting the downloaded files</button>' : ''}
           <button class="btn ${S.state.resumeDownload ? '' : 'primary'}" data-act="download" ${running() ? 'disabled' : ''}>Download save</button></div><label class="toggle small"><input type="checkbox" role="switch" data-reuse-download aria-describedby="reuse-help"><span class="track" aria-hidden="true"></span>Reuse a matching download from this computer</label><p class="help" id="reuse-help">If you sent saves from another computer or data folder, keep this off. The PS5 can keep the same date and size after a transfer, so an older copy could replace your newer progress.</p>
         ${jobBox('download')}
