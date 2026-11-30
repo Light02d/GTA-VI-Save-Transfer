@@ -1,10 +1,10 @@
 /* Marty Saves: Apple-style theme. Loaded after tokens.css and styles.css and overrides them only.
-   System fonts (SF Pro on Apple devices, Segoe UI Variable on Windows), light and dark following the OS, grouped
+   System fonts (SF Pro on Apple devices, Segoe UI Variable on Windows), dark only, grouped
    white cards on a grey canvas, one blue accent, frosted bars, iOS switches. Delete the <link> to get the old look. */
 
 /* ------------------------------------------------------------------ tokens: light (default) */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   --ap-blue: #0071e3;
   --ap-blue-hover: #0077ed;
@@ -116,8 +116,7 @@
 }
 
 /* ------------------------------------------------------------------ tokens: dark */
-@media (prefers-color-scheme: dark) {
-  :root {
+:root {
     --ap-blue: #0a84ff;
     --ap-blue-hover: #409cff;
     --ap-green: #30d158;
@@ -155,10 +154,9 @@
     --sg-tube-off: rgb(118 118 128 / .32);
     --sg-image-outline: rgb(255 255 255 / .08);
     --sg-sky-dusk: linear-gradient(180deg, #2c2c2e, #1c1c1e);
-  }
 }
 
-html { color-scheme: light dark; }
+html { color-scheme: dark; }
 body { letter-spacing: -0.01em; }
 h1, h2, h3, h4 { font-style: normal; }
 ::selection { background: rgb(0 113 227 / .2); }
@@ -321,6 +319,5 @@ input[type="checkbox"] { accent-color: var(--ap-blue); }
 .foot { color: var(--sg-text-3); font-size: .75rem; }
 .foot .link, .foot .credit .link { color: var(--sg-text-2); }
 
-@media (prefers-color-scheme: dark) {
-  .bank-face { background: radial-gradient(120% 90% at var(--mx) var(--my), rgb(255 255 255 / .14), transparent 50%), linear-gradient(145deg, #48484a 0%, #2c2c2e 100%); }
-}
+.bank-face { background: radial-gradient(120% 90% at var(--mx) var(--my), rgb(255 255 255 / .14), transparent 50%), linear-gradient(145deg, #48484a 0%, #2c2c2e 100%); }
+
