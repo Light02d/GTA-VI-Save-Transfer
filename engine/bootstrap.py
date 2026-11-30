@@ -51,7 +51,7 @@ _seq = itertools.count(1)
 
 def say(msg):
     try:
-        print('Save Garage: ' + msg, flush=True)
+        print('Marty Saves: ' + msg, flush=True)
     except Exception:
         pass
 
@@ -124,7 +124,7 @@ def _run(root):
                 restart(layout)
         if _recover(layout, upd) == 'busy':
             if loose:                                       # a mix of two versions, and it can't be put back now
-                say('an update did not finish and another Save Garage still runs. Close it, then start this again.')
+                say('an update did not finish and another Marty Saves still runs. Close it, then start this again.')
                 _flush()
                 os._exit(1)
             updater.hold_run_lock(upd)
@@ -138,7 +138,7 @@ def _run(root):
                 _rmtree(upd / 'staged', quiet=True)
                 updater.log(upd, '%s not installed: automatic updates are off' % st['version'])
             elif updater.others_running(upd) or not port_free(*address()):
-                say('%s is ready and installs when no other Save Garage is running.' % st['version'])
+                say('%s is ready and installs when no other Marty Saves is running.' % st['version'])
             else:
                 _install(layout, upd, st, lock)
         updater.hold_run_lock(upd)

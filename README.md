@@ -1,10 +1,14 @@
-# GTA-VI-Save-Transfer
+# Marty Saves
 
-> **This is a modified version** of [HelloMoon-1/save-garage](https://github.com/HelloMoon-1/save-garage), itself a modified build of
+GTA VI story-save editor for PS5 (repository: GTA-VI-Save-Transfer).
+
+> **Marty Saves is a modified version** of [HelloMoon-1/save-garage](https://github.com/HelloMoon-1/save-garage), itself a modified build of
 > [Save Garage](https://github.com/NotHGM/save-garage) by NotHGM. It is **not** the official version, and NotHGM and HelloMoon-1
 > do not make, check or support it. Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage).
 
-**Change in this fork: 24-hour original backups with one-click restore.**
+**Changes in this fork:** the app is named Marty Saves (on the PS5, pick **Marty Saves Pairing** and **Marty Saves** in Data Transfer).
+
+**24-hour original backups with one-click restore.**
 When you download (import) your save, the PS5's own encrypted originals are kept on your computer for 24 hours
 (`SAVEGARAGE_BACKUP_HOURS`, `0` keeps them forever). Older downloads are removed automatically, except your newest download
 and any download that is open. If an edit doesn't load or the game says the save is corrupted, open

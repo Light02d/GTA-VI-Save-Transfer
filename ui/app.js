@@ -9,7 +9,7 @@
   const nf = new Intl.NumberFormat('en-US');
   const nf2 = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
   const main = $('#main'), routeEl = $('#route'), statusEl = $('#status'), pendingEl = $('#pending'), toastEl = $('#toast');
-  // an icon from the sprite in index.html (Lucide, plus the gun, ammo and road signs drawn for Save Garage); flip: mirrored right to left
+  // an icon from the sprite in index.html (Lucide, plus the gun, ammo and road signs drawn for Marty Saves); flip: mirrored right to left
   const ic = (id, flip) => `<svg class="icon${flip ? ' icon--flip' : ''}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   // the design system's motion switch: 0 under reduced motion (tokens.css)
   const motionOK = () => getComputedStyle(document.documentElement).getPropertyValue('--sg-motion').trim() !== '0';
@@ -64,19 +64,19 @@
     console_connected: 'PS5 connected. Keep this page open.', transferring: 'Sending your save', uploaded: 'Your save is back on the PS5', starting: 'Starting'};
   // GarlicSaves limits the jobs it takes from each sign-in's key: in a download's key requests (key_rate_limited) or in
   // decrypting and encrypting a save (garlic_rate_limited)
-  const RATE_LIMITED = 'GarlicSaves is getting too many requests right now, so it is briefly limiting them. Wait a minute and try again. Nothing is wrong with your PS5 or Save Garage.';
+  const RATE_LIMITED = 'GarlicSaves is getting too many requests right now, so it is briefly limiting them. Wait a minute and try again. Nothing is wrong with your PS5 or Marty Saves.';
   const ERR = {
     range_score_order: 'Best score must be at least the latest score.',
     garlic_unreachable: 'The decryption service (garlicsaves.com) can’t be reached. Check your internet connection, then try again.',
     not_paired: 'This PS5 isn’t paired yet. Pair it first.',
     power_timeout: 'The power-button wait timed out. Go back to the PS5 home screen and try again.',
-    key_timeout: 'GarlicSaves’ key service didn’t answer in time. Its worker consoles are busy, so wait a minute and try again. Nothing is wrong with your PS5 or Save Garage.',
+    key_timeout: 'GarlicSaves’ key service didn’t answer in time. Its worker consoles are busy, so wait a minute and try again. Nothing is wrong with your PS5 or Marty Saves.',
     key_rate_limited: RATE_LIMITED,
     // GarlicSaves turned down the key of this computer's sign-in (HTTP 401, or 403 from its API): the job box offers Sign in again
     key_disabled: 'GarlicSaves refused your sign-in for key requests. It may have been turned off, or it may have expired. Sign in again, then try once more.',
     garlic_rate_limited: RATE_LIMITED,
     garlic_key_disabled: 'GarlicSaves refused your sign-in for decrypting and encrypting saves. It may have been turned off, or it may have expired. Sign in again, then try once more.',
-    not_signed_in: 'Sign in to GarlicSaves first. Save Garage needs your sign-in to pair, download, save edits and send saves back.',
+    not_signed_in: 'Sign in to GarlicSaves first. Marty Saves needs your sign-in to pair, download, save edits and send saves back.',
     console_timeout: 'The PS5 didn’t answer. Go back to the PS5 home screen, make sure no other tool is using Data Transfer, and try again.',
     console_rejected: 'The PS5 refused the request. Sign in with the account you paired with, or pair again.',
     no_gta_save: 'No GTA VI save was found on the PS5. Save once in the game, then try again.',
@@ -107,27 +107,27 @@
     save_range_access: 'Recheck the venue access and medal records for this save.',
     save_task_layout: 'The task or reference slot no longer matches the supported state.',
     save_award_layout: 'The award records could not be read for this slot.',
-    save_fog_version: 'This save’s map data has a version Save Garage doesn’t know yet, so the map is left alone.',
-    save_fog_entry: 'An entry in this save’s map data doesn’t look the way Save Garage expects, so the map is left alone.',
+    save_fog_version: 'This save’s map data has a version Marty Saves doesn’t know yet, so the map is left alone.',
+    save_fog_entry: 'An entry in this save’s map data doesn’t look the way Marty Saves expects, so the map is left alone.',
     save_fog_repeat: 'This save’s map data lists a region twice, so the map is left alone.',
-    save_attributes_layout: 'This character’s attributes don’t have the 37 values Save Garage expects, so they are left alone.',
+    save_attributes_layout: 'This character’s attributes don’t have the 37 values Marty Saves expects, so they are left alone.',
     save_relationship_locked: 'The game has locked the relationship at this point in the story, so it can’t be changed.',
     save_relationship_disabled: 'The game has switched the relationship off at this point in the story, so it can’t be changed.',
     save_no_vest: 'This character wears no armour and has no vest in the wardrobe to put on.',
-    save_guns_layout: 'This character’s inventory doesn’t look the way Save Garage expects, so no guns are added.',
+    save_guns_layout: 'This character’s inventory doesn’t look the way Marty Saves expects, so no guns are added.',
     save_inventory_damaged: 'This character’s inventory already breaks a rule the game keeps, such as an item listed twice, so guns are left alone to keep it safe.',
-    save_item_limit: 'There isn’t room in the inventory for these guns, because Save Garage always leaves 300 slots free.',
+    save_item_limit: 'There isn’t room in the inventory for these guns, because Marty Saves always leaves 300 slots free.',
     save_not_offered: 'That gun can’t be added to this character. Reload the page and try again.',
-    save_cheats_layout: 'This save’s cheat lists don’t look the way Save Garage expects, so they are left alone.',
+    save_cheats_layout: 'This save’s cheat lists don’t look the way Marty Saves expects, so they are left alone.',
     save_read_only: 'That part of the save is read-only.',
     save_not_editable: 'Only numbers and true/false values can be changed.',
     save_bad_request: 'The edit didn’t match this save. Reload the page and try again.',
     no_change: 'Nothing changed. Edit a value first.',
-    port_in_use: 'Ports 1004 to 1006 are already in use. Close any other save-transfer tool or another copy of Save Garage.',
+    port_in_use: 'Ports 1004 to 1006 are already in use. Close any other save-transfer tool or another copy of Marty Saves.',
     upload_failed: 'Sending failed. Check the PS5 and the network, then try again.',
     download_failed: 'The download failed. Go back to the PS5 home screen and try again.',
     // the PS5 asked for IPv6 data, psutil couldn't be loaded and Windows' own adapter list couldn't be read (PR #18)
-    adapter_query_failed: 'Windows couldn’t list this computer’s network adapters. Unzip the whole Save Garage download into a new folder and start it from there.',
+    adapter_query_failed: 'Windows couldn’t list this computer’s network adapters. Unzip the whole Marty Saves download into a new folder and start it from there.',
     tool_failed: 'Save processing failed. Open the details below.',
     internal: 'Something went wrong. Open the details below.',
     busy: 'Another task is running. Wait for it to finish.',
@@ -139,13 +139,13 @@
     nothing_to_upload: 'There are no saved edits to send.',
     console_not_found: 'No PS5 answered at that address. Check the IP address and that the PS5 is on.',
     no_update: 'There’s no update ready to install.',
-    request_failed: 'Save Garage didn’t answer. Check that it is still running.'};
+    request_failed: 'Marty Saves didn’t answer. Check that it is still running.'};
   // why an update was refused or rolled back (state.update.error), after "Update failed:"
   const UPD_WHY = {
     network: 'the download didn’t finish', unsigned: 'the release isn’t signed', bad_signature: 'the release signature isn’t valid',
     bad_version: 'the release files carry the wrong version', no_asset: 'the release has no download for this computer',
     bad_checksum: 'the download doesn’t match its signed checksum', too_large: 'the download is larger than allowed',
-    bad_archive: 'the download holds unsafe files', bad_package: 'the download isn’t a Save Garage build for this computer',
+    bad_archive: 'the download holds unsafe files', bad_package: 'the download isn’t a Marty Saves build for this computer',
     disk: 'the update couldn’t be saved on this computer', install_failed: 'the new version couldn’t be put in place',
     start_failed: 'the new version didn’t start', internal: 'something went wrong'};
   const RELEASES = 'https://github.com/HelloMoon-1/save-garage/releases';
@@ -155,9 +155,9 @@
     expired: 'The code expired before the sign-in was approved. Start again for a new code.',
     refused: 'GarlicSaves refused the sign-in. If you didn’t mean to turn it down, start again.',
     unavailable: 'GarlicSaves couldn’t handle the sign-in just now (HTTP {0}). Try again in a few minutes.',
-    bad_answer: 'GarlicSaves sent an answer Save Garage doesn’t understand (HTTP {0}). Try again later. If it keeps happening, Save Garage may need an update.',
-    bad_link: 'GarlicSaves sent a sign-in link that isn’t a web address, so Save Garage won’t open it. Try again later. If it keeps happening, Save Garage may need an update.',
-    not_saved: 'Save Garage couldn’t save the sign-in in its data folder. Check that the folder can be written to, then sign in again.',
+    bad_answer: 'GarlicSaves sent an answer Marty Saves doesn’t understand (HTTP {0}). Try again later. If it keeps happening, Marty Saves may need an update.',
+    bad_link: 'GarlicSaves sent a sign-in link that isn’t a web address, so Marty Saves won’t open it. Try again later. If it keeps happening, Marty Saves may need an update.',
+    not_saved: 'Marty Saves couldn’t save the sign-in in its data folder. Check that the folder can be written to, then sign in again.',
     internal: 'Something went wrong while signing in. Try again.'};
   const signinError = s => (SIGNIN_ERR[s.error] || SIGNIN_ERR.internal).replace('{0}', Number.isInteger(s.http) ? s.http : '?');
   // the step to come back to after signing in, for a job that needs the sign-in
@@ -226,7 +226,7 @@
   const missionName = s => String(s.subtitle || s.file).replace(/^\(Autosave\)\s*/, '');
   // a slot left out of the download because it couldn't be read (state.skipped): its title, else its file's number
   const skippedName = s => s.subtitle ? missionName(s) : s.file.replace(/^sdimg_(SAVEDATA)?/, '');
-  // the steps: a Save Garage from before 1.30.0 has no GarlicSaves sign-in (no state.garlic), so no Sign in step either
+  // the steps: a Marty Saves from before 1.30.0 has no GarlicSaves sign-in (no state.garlic), so no Sign in step either
   const stepsOf = st => st?.garlic ? STEPS : STEPS.filter(([id]) => id !== 'signin');
   const stepNo = (id, st) => stepsOf(st).findIndex(([x]) => x === id) + 1;
   // pairing, downloads, saving edits and sending go through GarlicSaves: without a sign-in the page asks for one first
@@ -257,7 +257,7 @@
 
   function onState(st) {
     if (S.restarting && (S.restarting.down || st.version !== S.restarting.from) && !st.update?.restarting) {
-      const host = S.restarting.host;           // Save Garage is back after Restart now: check the service, pick the PS5 again
+      const host = S.restarting.host;           // Marty Saves is back after Restart now: check the service, pick the PS5 again
       S.restarting = null;
       api('/api/network', {}).catch(() => {});
       if (host && !st.console) {
@@ -311,7 +311,7 @@
 
   // a sign-in just went through: say so, then go back to what needed it (or on to the next step)
   function signedIn() {
-    passed('Signed in', 'GarlicSaves approved Save Garage on this computer.');
+    passed('Signed in', 'GarlicSaves approved Marty Saves on this computer.');
     S.manualView = S.signinFor || null;
     S.signinFor = null; S.localError = null; S.mainKey = '';
   }
@@ -375,17 +375,17 @@
   // the update row of the footer: what the updater is doing (state.update, see docs/API.md) and its controls
   function renderUpdate() {
     const box = $('#update'), u = S.state?.update;
-    if (!u) { box.hidden = true; return; }       // a Save Garage from before 1.30.0
+    if (!u) { box.hidden = true; return; }       // a Marty Saves from before 1.30.0
     const link = typeof u.notes === 'string' && u.notes.startsWith(RELEASES + '/') ? u.notes : RELEASES;
     const pct = u.status === 'downloading' && u.total > 0 && u.progress >= 0 ? Math.min(100, Math.floor(100 * u.progress / u.total)) : null;
-    const [dot, text] = S.restarting || u.restarting ? ['wait', 'Restarting Save Garage…']
+    const [dot, text] = S.restarting || u.restarting ? ['wait', 'Restarting Marty Saves…']
       : u.status === 'checking' ? ['wait', 'Checking for updates…']
-      : u.status === 'downloading' ? ['wait', `Downloading Save Garage ${u.latest}`]
-      : u.status === 'ready' ? ['ok', `${u.latest} will install next time you start Save Garage.`]
-      : u.status === 'failed' ? ['bad', `Update failed: ${UPD_WHY[u.error] || UPD_WHY.internal}, Save Garage stays on ${u.current}.`]
+      : u.status === 'downloading' ? ['wait', `Downloading Marty Saves ${u.latest}`]
+      : u.status === 'ready' ? ['ok', `${u.latest} will install next time you start Marty Saves.`]
+      : u.status === 'failed' ? ['bad', `Update failed: ${UPD_WHY[u.error] || UPD_WHY.internal}, Marty Saves stays on ${u.current}.`]
       : u.status === 'available' ? ['wait', `A new version is out: ${u.latest}.`]
       : u.status === 'check_failed' ? ['bad', 'Couldn’t reach GitHub to check for updates.']
-      : u.installed ? ['ok', `Save Garage was updated to ${u.installed}.`]
+      : u.installed ? ['ok', `Marty Saves was updated to ${u.installed}.`]
       : u.status === 'current' ? ['ok', 'Up to date'] : ['', ''];
     const status = text ? `<span class="dot ${dot}"></span><span>${esc(text)}</span>${pct != null ? `<span class="pct" data-no-i18n>${pct}%</span>` : ''}` : '';
     const auto = S.updAuto ?? u.auto, busy = running(), restarting = !!(S.restarting || u.restarting);
@@ -682,7 +682,7 @@
       return `
       <section class="title-card">${chip}<h1>Signed in to GarlicSaves</h1>
         ${g.username ? `<p>GarlicSaves account: <strong data-no-i18n>${esc(g.username)}</strong></p>` : ''}
-        <p>Save Garage needs your sign-in to pair, download, save edits and send saves back.</p></section>
+        <p>Marty Saves needs your sign-in to pair, download, save edits and send saves back.</p></section>
       <div class="stack">
         ${g.refused ? '<div class="callout danger" role="alert">GarlicSaves refused this sign-in. It may have been turned off, or it may have expired. Sign in again to go on.</div>' : ''}
         ${err}
@@ -710,7 +710,7 @@
         </div>` : '';
     return `
       <section class="title-card">${chip}<h1>Sign in to GarlicSaves</h1>
-        <p>Save Garage decrypts and encrypts saves through GarlicSaves, which now asks each app that uses it to sign in with your own GarlicSaves account. You do this once on this computer.</p></section>
+        <p>Marty Saves decrypts and encrypts saves through GarlicSaves, which now asks each app that uses it to sign in with your own GarlicSaves account. You do this once on this computer.</p></section>
       <div class="stack">
         ${S.signinFor && !busy ? `<div class="callout">${esc(ERR.not_signed_in)}</div>` : ''}
         ${err}
@@ -720,13 +720,13 @@
           <div class="bar"><span></span></div>
           <div class="row"><button class="link" data-act="signin-cancel">Cancel</button></div></div>` : `
         <ol class="how">
-          <li><strong>Click Sign in to GarlicSaves below.</strong><span class="path">Save Garage asks GarlicSaves for a code.</span></li>
+          <li><strong>Click Sign in to GarlicSaves below.</strong><span class="path">Marty Saves asks GarlicSaves for a code.</span></li>
           <li><strong>Open the GarlicSaves page, sign in and enter the code.</strong><span class="path">You can open it on this computer or on your phone.</span></li>
-          <li><strong>Come back here.</strong><span class="path">Save Garage carries on by itself once you have approved the sign-in.</span></li>
+          <li><strong>Come back here.</strong><span class="path">Marty Saves carries on by itself once you have approved the sign-in.</span></li>
         </ol>
         <div class="row"><button class="btn primary" data-act="signin">Sign in to GarlicSaves</button>
           <a class="btn" ${registration}>Open registration again</a></div>`}
-        <p class="note">GarlicSaves gives Save Garage on this computer a key of its own. Save Garage keeps it in its data folder, readable only by you, and sends it only to GarlicSaves. It never appears on this page.</p>
+        <p class="note">GarlicSaves gives Marty Saves on this computer a key of its own. Marty Saves keeps it in its data folder, readable only by you, and sends it only to GarlicSaves. It never appears on this page.</p>
         ${jobBox('signin')}
       </div>`;
   }
@@ -752,7 +752,7 @@
         <ol class="how">
           <li><strong>Click Start pairing below.</strong></li>
           <li><strong>On the PS5, open Data Transfer.</strong><span class="path">${PS5_TRANSFER}.</span></li>
-          <li><strong>Pick “Save Garage Pairing” from the list.</strong><span class="path">The PS5 then says it can’t transfer data. That’s expected: the pairing has already happened.</span></li>
+          <li><strong>Pick “Marty Saves Pairing” from the list.</strong><span class="path">The PS5 then says it can’t transfer data. That’s expected: the pairing has already happened.</span></li>
         </ol>
         <div class="row"><button class="btn primary" data-act="pair" ${running() ? 'disabled' : ''}>${ic('pair')}Start pairing</button></div>
         ${jobBox('pair')}
@@ -847,7 +847,7 @@
       ${recovered ? `<div class="callout" role="status">${esc(T('The recovered slot is ready. Review the transfer before deleting anything on your PS5.'))}
         <button class="link" data-act="go" data-view="send">${esc(T('Review transfer'))}</button></div>` : ''}
       ${jobBox('recover')}`}
-      ${(st.skipped || []).length ? `<div class="callout skipped"><div>Save Garage couldn’t read these saves, so they can’t be edited this time. They stay on the PS5 as they are, and you can edit the other saves as usual. Downloading again later may help.<ul class="skipped-list">${st.skipped.map(x => `
+      ${(st.skipped || []).length ? `<div class="callout skipped"><div>Marty Saves couldn’t read these saves, so they can’t be edited this time. They stay on the PS5 as they are, and you can edit the other saves as usual. Downloading again later may help.<ul class="skipped-list">${st.skipped.map(x => `
         <li><span>${label(x)}</span>: <span data-no-i18n>${esc(skippedName(x))}</span></li>`).join('')}</ul></div></div>` : ''}
       <div class="sections" role="tablist" aria-label="What to edit">${SECTIONS.map(([id, name, icon]) => `
         <button class="round" role="tab" id="tab-${id}" aria-selected="${sel === id}" aria-controls="panel" tabindex="${sel === id ? 0 : -1}" data-act="tab" data-tab="${id}"><span class="disc">${ic(icon)}<span class="tag" data-count="${id}"></span></span><span class="lbl">${name}</span></button>`).join('')}</div>
@@ -1063,9 +1063,9 @@
     // Family Savings boxes an older version put under the bank raise BuckMe's limit even when empty (issue #19)
     const extra = x => x.kind === 'bank' && x.foreignBoxes > 0;
     const fixNote = x => !extra(x) ? '' : x.stuck > 0 ? ' It also takes those boxes out of the bank, so BuckMe’s limit is the game’s own again.'
-      : ` BuckMe shows a limit $${nf.format(x.extraLimit)} higher than the game gives you, because an older version of Save Garage put Family Savings boxes under the bank. Fixing it takes those boxes out of the bank, so the limit is the game’s own again.`;
+      : ` BuckMe shows a limit $${nf.format(x.extraLimit)} higher than the game gives you, because an older version of Marty Saves put Family Savings boxes under the bank. Fixing it takes those boxes out of the bank, so the limit is the game’s own again.`;
     const help = x => ({bank: x.stuck > 0
-                          ? `BuckMe shows $${nf.format(x.value)}, but $${nf.format(x.stuck)} of it sits in Family Savings boxes that an older version of Save Garage put under the bank, and the game can’t spend it. Moving it puts as much as fits, up to $${nf.format(x.max)}, in the bank’s own money boxes.`
+                          ? `BuckMe shows $${nf.format(x.value)}, but $${nf.format(x.stuck)} of it sits in Family Savings boxes that an older version of Marty Saves put under the bank, and the game can’t spend it. Moving it puts as much as fits, up to $${nf.format(x.max)}, in the bank’s own money boxes.`
                           : over(x)
                           ? `$${nf.format(x.value - x.max)} of the $${nf.format(x.value)} in the bank sits in extra stacks the game may not let you spend. Setting the bank to $${nf.format(x.max)} or less keeps everything spendable.`
                             + (x.stacks > (x.stackCap ?? 100) ? ' This many stacks can make the game nearly freeze when it pays.' : '')
@@ -1073,7 +1073,7 @@
                         savings: `Up to $${nf.format(x.max)}.`, cash: `Up to $${nf.format(x.max)}, the size of the wallet.`})[x.kind];
     const stacksOpt = (x, key, on) => `<div class="stacks-opt">
         <div class="row"><label class="toggle small"><input type="checkbox" role="switch" data-stacks="${key}" data-max="${x.max}" data-max-stacks="${x.maxStacks}" ${on ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Allow more than $${nf.format(x.max)} (experimental)</label>${riskTag('stacks')}</div>
-        <span class="help">Up to $${nf.format(x.maxStacks)}. Amounts above $${nf.format(x.max)} go into extra stacks the game may not let you spend: a player couldn’t make a phone payment with them. Save Garage adds at most ${nf.format(x.stackCap ?? 100)} stacks: with thousands of them, the game nearly froze whenever it paid. Use it only if you’re fine with that.</span></div>`;
+        <span class="help">Up to $${nf.format(x.maxStacks)}. Amounts above $${nf.format(x.max)} go into extra stacks the game may not let you spend: a player couldn’t make a phone payment with them. Marty Saves adds at most ${nf.format(x.stackCap ?? 100)} stacks: with thousands of them, the game nearly froze whenever it paid. Use it only if you’re fine with that.</span></div>`;
     const d = draftOf(s.file), shown = x => { const dr = x && d.money[`${x.inv}:${x.idx}`]; return dr ? dr.newValue : x?.value; };
     const bank = items.find(x => x.kind === 'bank'), sav = items.find(x => x.kind === 'savings');
     const who = x => x.kind !== 'cash' ? '' : `<img class="av" src="art/${x.inv === 0 ? 'lucia' : 'jason'}-avatar-256.webp" alt="" width="256" height="256" decoding="async">`;
@@ -1157,14 +1157,14 @@
     const amount = kind => known.find(g => g.name === `weaponspec_thrown_${kind}_default`)?.ammo;
     const amounts = [amount('grenade'), amount('bomb')].filter(x => x != null);
     const head = `<div class="group guns"><div class="section-head"><h2>Guns</h2>${riskTag('tested')}
-        <p>Adds guns a character doesn’t have yet, each with the kit and default parts the game gives a gun you buy. Tested on a PS5: they show up in the loadout, as guns you buy do. Only guns whose parts Save Garage has seen the game write are offered, and nothing a character already has is changed. Each gun takes a few inventory slots, and ${nf.format(G?.itemReserve ?? 300)} are always left free.</p>
+        <p>Adds guns a character doesn’t have yet, each with the kit and default parts the game gives a gun you buy. Tested on a PS5: they show up in the loadout, as guns you buy do. Only guns whose parts Marty Saves has seen the game write are offered, and nothing a character already has is changed. Each gun takes a few inventory slots, and ${nf.format(G?.itemReserve ?? 300)} are always left free.</p>
         <p>Guns come without ammo: buy some in the game, or pick some up, and refill it here next time.${amounts.length === 2 ? ` Grenades and sticky bombs come with ${nf.format(amounts[0])} and ${nf.format(amounts[1])}, as many as the game gave when they were bought.` : ''} A gun the compendium doesn’t list yet is added to it too, as the game does, which can raise STANDARD ISSUE WEAPONS and the 100% figure.</p></div>`;
     if (!G) return head + '<div class="callout">This part of the save can’t be read yet.</div></div>';
     const rows = G.characters.map(c => {
       const picked = new Set(picks[c.key] || []);
       let help, ctl = '';
       if (c.problem) help = esc(ERR['save_' + c.problem] || ERR.save_layout_changed);
-      else if (!c.offered.length) help = c.owned.length ? `Already has all ${nf.format(c.owned.length)} guns Save Garage can add.` : 'No guns can be added to this character.';
+      else if (!c.offered.length) help = c.owned.length ? `Already has all ${nf.format(c.owned.length)} guns Marty Saves can add.` : 'No guns can be added to this character.';
       else {
         help = `${c.offered.length === 1 ? '1 gun can be added.' : `${nf.format(c.offered.length)} guns can be added.`} <span data-gun-sum="${c.key}">${gunSum(c, picked)}</span>`;
         ctl = `<ul class="weapons guns">${c.offered.map(g => gunItem(c.key, g, picked.has(g.id))).join('')}</ul>
@@ -1676,7 +1676,7 @@
     };
     const rows = C.entries.map(e => {
       if (e.kind === 'single') return `<div class="field cheat"><div class="name">${cheatText(e.cheats[0])}</div><div class="inputs">${ctl(e)}</div></div>`;
-      const note = e.kind === 'pair' ? '' : `<span class="help">Save Garage hasn’t seen these ${nf.format(e.of)} trackers hold any progress in a save, so it can’t tell which cheat each one is.</span>`;
+      const note = e.kind === 'pair' ? '' : `<span class="help">Marty Saves hasn’t seen these ${nf.format(e.of)} trackers hold any progress in a save, so it can’t tell which cheat each one is.</span>`;
       return `<div class="field cheat ${e.kind}"><div class="name">${note}<ul class="cheats">${e.cheats.map(c => `<li>${cheatText(c)}</li>`).join('')}</ul></div>
         <div class="inputs">${ctl(e)}</div></div>`;
     }).join('');
@@ -1887,7 +1887,7 @@
       ${bar != null ? `<span class="capbar" aria-hidden="true"><span style="--p: ${bar}%"></span></span>` : ''}<span class="was">${changed ? 'was ' + esc(was) : ''}</span></div>`;
   }
 
-  // the map's fog of war: every region Save Garage knows (fog.py)
+  // the map's fog of war: every region Marty Saves knows (fog.py)
   async function importMapReference(file, ref) {
     if (!ref) return;
     const currentDraft = draftOf(file);
@@ -2006,7 +2006,7 @@
     const V = c.vest || {};
     const vhelp = {can_add: `Wears no armour, and a vest is in the wardrobe. Adding it puts it on the way the game records a worn vest: armour ${nf.format(P.vestArmour)} of ${nf.format(P.vestArmour)}.`,
       worn: `Wears armour now, ${nf2.format(V.armour)} of ${nf2.format(V.max)}.` + (V.armour < V.max ? ' Fill armour above tops it up.' : ''), no_vest: ERR.save_no_vest}[V.state]
-      || 'The armour in this save doesn’t look the way Save Garage expects, so it is left alone.';
+      || 'The armour in this save doesn’t look the way Marty Saves expects, so it is left alone.';
     rows += worldField('Vest', 'experimental', vhelp, V.state !== 'can_add' ? '' : dc.vest ? pending('vest', 'Will be added.')
       : `<button class="btn small" data-act="world-fill" data-what="vest" data-who="${c.key}">Add a vest</button>`);
     return `<div class="group" id="who-${c.key}" style="--tube: var(--sg-tube-${c.key === 'jason' ? 'jason' : 'lucia'})"><div class="section-head"><h3>${person(c.key === 'jason' ? 'jason' : 'lucia', c.name)}</h3></div><div class="fields">${rows}</div></div>`;
@@ -2432,7 +2432,7 @@
           <li><strong>Optional: upload your GTA VI save to PS Plus cloud storage.</strong><span class="path">That gives you a second backup. Turn off auto-sync for GTA VI until you know the edited save works.</span></li>
           <li><strong>${target ? 'Switch the PS5 to that account and delete its GTA VI save.' : 'Delete the GTA VI save on the PS5.'}</strong><span class="path">${PS5_DELETE}, then pick Grand Theft Auto VI.</span>
             <label class="check"><input type="checkbox" data-act="deleted" ${S.deleted ? 'checked' : ''}><span>I deleted the GTA VI save on my PS5</span></label></li>
-          <li><strong>Click Send save to PS5, then start the transfer on the PS5.</strong><span class="path">${PS5_TRANSFER}, then pick “Save Garage” and choose Start Transfer.</span></li>
+          <li><strong>Click Send save to PS5, then start the transfer on the PS5.</strong><span class="path">${PS5_TRANSFER}, then pick “Marty Saves” and choose Start Transfer.</span></li>
         </ol>
         ${snapshotNote(st)}
         ${st.slots.some(slot => slot.recovered) ? `<p class="callout">${esc(T('Recovered slots keep their original mission titles on the PS5.'))}</p>` : ''}
@@ -2455,7 +2455,7 @@
       <a href="${esc(page)}" target="_blank" rel="noopener noreferrer" data-no-i18n>${esc(name)}</a><span class="by"><span data-no-i18n>${esc(by)}</span>${pd ? ', <em>public domain</em>' : ''}</span></li>`).join('')}</ul>`;
     return `
       <section class="title-card"><h1>Image credits</h1>
-        <p>GTA VI artwork © Rockstar Games. Save Garage is a fan-made tool, not made, approved or endorsed by Rockstar Games or Take-Two Interactive.</p></section>
+        <p>GTA VI artwork © Rockstar Games. Marty Saves is a fan-made tool, not made, approved or endorsed by Rockstar Games or Take-Two Interactive.</p></section>
       <div class="credits">
         <section aria-labelledby="cr-art"><h2 id="cr-art">GTA VI artwork</h2><p>From Rockstar Games’ GTA VI website, resized.</p>
           <ul class="src-links" data-no-i18n><li>${outLink('https://www.rockstargames.com/VI/media/artwork-wallpapers', 'rockstargames.com/VI/media/artwork-wallpapers')}</li>
@@ -2466,7 +2466,7 @@
           <h3>Weapons</h3>${pics('weapons', ART.credits.weapons)}
           <h3>Vehicles</h3>${pics('vehicles', ART.credits.vehicles)}</section>
         <section aria-labelledby="cr-type"><h2 id="cr-type">Fonts and icons</h2>
-          <p>Archivo and Onest, SIL Open Font License 1.1. Icons from Lucide, ISC licence, and the GitHub mark from Simple Icons, CC0. The wordmark, the app icon and the gun and ammo icons were drawn for Save Garage.</p>
+          <p>Archivo and Onest, SIL Open Font License 1.1. Icons from Lucide, ISC licence, and the GitHub mark from Simple Icons, CC0. The wordmark, the app icon and the gun and ammo icons were drawn for Marty Saves.</p>
           <ul class="src-links" data-no-i18n><li>${outLink('fonts/Archivo-OFL.txt', 'Archivo-OFL.txt')}</li><li>${outLink('fonts/Onest-OFL.txt', 'Onest-OFL.txt')}</li><li>${outLink('icons-LICENSE.txt', 'icons-LICENSE.txt')}</li></ul></section>
         <div class="row"><button class="btn primary" data-act="go" data-view="back">Continue${ic('arrow-right', 1)}</button></div>
       </div>`;
@@ -2486,25 +2486,25 @@
     <pre id="${id}" dir="ltr" data-no-i18n>${esc(text)}</pre></div>`;
   // the firewall rule from docs/transfer-network.md, for an administrator PowerShell in the Windows download's folder
   const PS_RULE = "$program = (Resolve-Path -LiteralPath '.\\app\\python\\python.exe' -ErrorAction Stop).Path\n"
-    + "New-NetFirewallRule -DisplayName 'Save Garage PS5 data TCP 1005' -Direction Inbound -Action Allow -Program $program -Profile Private -Protocol TCP -LocalPort 1005 -RemoteAddress LocalSubnet";
-  const PS_UNDO = "Remove-NetFirewallRule -DisplayName 'Save Garage PS5 data TCP 1005'";
+    + "New-NetFirewallRule -DisplayName 'Marty Saves PS5 data TCP 1005' -Direction Inbound -Action Allow -Program $program -Profile Private -Protocol TCP -LocalPort 1005 -RemoteAddress LocalSubnet";
+  const PS_UNDO = "Remove-NetFirewallRule -DisplayName 'Marty Saves PS5 data TCP 1005'";
   const LINUX_PORTS = 'sudo sysctl -w net.ipv4.ip_unprivileged_port_start=1004\nsudo sysctl -w net.ipv4.ip_unprivileged_port_start=1024';
   const osSteps = () => `<dl class="os-steps">${[['Windows', IPV6_HOW.win32], ['Mac', IPV6_HOW.darwin], ['Linux', IPV6_HOW.linux]]
     .map(([os, how]) => `<div><dt data-no-i18n>${os}</dt><dd>${how}</dd></div>`).join('')}</dl>`;
   // what to check when sending back fails with NW-102248-7 or NW-102264-5, or sits at "PS5 connected", in this order:
   // [the step, what Help says under it]. The callout under the job box lists the steps alone.
   const NW_CHECKS = [
-    ['Update Save Garage.', para('Click Check for updates at the bottom of the page. An earlier update fixed NW-102248-7 on some consoles.')],
+    ['Update Marty Saves.', para('Click Check for updates at the bottom of the page. An earlier update fixed NW-102248-7 on some consoles.')],
     ['Turn off any VPN or proxy on this computer, including the “TUN” and “system proxy” modes of proxy apps.',
       para('If you need it to reach GarlicSaves, set it to bypass the local network (LAN) instead.')],
     ['Keep the PS5 and this computer on the same home network, not guest Wi-Fi.',
       para('Check for guest Wi-Fi or client isolation. Connecting both to a phone’s hotspot is a quick test: if it works there, the router is the cause.')],
     ['Turn IPv6 on for the network adapter this computer uses.', osSteps()],
     ['On Windows, set the network to Private and allow Python through the firewall.',
-      para('When Windows Firewall asks about Python, allow it on private networks. Or add this rule: open PowerShell as administrator in the Save Garage folder, the one with Start Save Garage.bat, and run:')
+      para('When Windows Firewall asks about Python, allow it on private networks. Or add this rule: open PowerShell as administrator in the Marty Saves folder, the one with Start Marty Saves.bat, and run:')
       + codeBox('ps-rule', 'PowerShell', PS_RULE) + para('To remove the rule later, run:') + codeBox('ps-undo', 'PowerShell', PS_UNDO)],
-    ['If a security suite is installed, add an exception for Save Garage instead of turning it off.']];
-  const AGAIN = 'Keep this page open. Search again on the PS5 and select Save Garage.';
+    ['If a security suite is installed, add an exception for Marty Saves instead of turning it off.']];
+  const AGAIN = 'Keep this page open. Search again on the PS5 and select Marty Saves.';
   const AFTER_DELETE = `${PS5_DELETE}, then pick Grand Theft Auto VI.`;
   // [group, heading, icon, mirrored right to left, [[answer id, question, answer], ...]]
   const HELP = [
@@ -2512,27 +2512,27 @@
       ['not-found', 'Find my PS5 finds nothing', para('Check that the PS5 is on and that both devices are on the same home network, not a guest Wi-Fi network.',
         'Then type the PS5’s IP address instead. To find it on the PS5, open Settings, then Network, then Connection Status, then View Connection Status.',
         'When Windows Firewall asks about Python, allow it on private networks.')],
-      ['not-listed', 'The PS5 doesn’t list Save Garage Pairing',
+      ['not-listed', 'The PS5 doesn’t list Marty Saves Pairing',
         para('Check that the PS5 and this computer are on the same network, and that your firewall allows TCP ports 1004 and 1005 and UDP port 1006 from the PS5.')],
       ['permission', 'Pairing or sending fails at once with a permission error',
-        para('On Linux, ports below 1024 need permission. Allow them while you use Save Garage, and set them back afterwards:') + codeBox('linux-ports', 'Linux', LINUX_PORTS)],
-      ['ports', quote('Ports 1004 to 1006 are already in use.'), para('Close any other save-transfer tool or another copy of Save Garage.')]]],
+        para('On Linux, ports below 1024 need permission. Allow them while you use Marty Saves, and set them back afterwards:') + codeBox('linux-ports', 'Linux', LINUX_PORTS)],
+      ['ports', quote('Ports 1004 to 1006 are already in use.'), para('Close any other save-transfer tool or another copy of Marty Saves.')]]],
     ['signin', 'Signing in to GarlicSaves', 'sign-in', 1, [
       ['code-expired', quote('The code expired before the sign-in was approved.'),
         para('Click Sign in to GarlicSaves again for a new code, and enter it on GarlicSaves before the time shown runs out.')],
       ['refused', quote('GarlicSaves sign-in refused'),
-        para('It may have been turned off, or it may have expired. Click Sign in again and approve Save Garage on GarlicSaves once more, then try again.')],
+        para('It may have been turned off, or it may have expired. Click Sign in again and approve Marty Saves on GarlicSaves once more, then try again.')],
       ['offline', quote('Decryption service offline'), para('Check your internet connection, then try again. GarlicSaves may also be down for a while.')]]],
     ['download', 'Downloading', 'download', 0, [
       ['power', quote('The power-button wait timed out.'),
         para('Download again. When this page asks, hold the PS5 power button for about one second, then let go. It beeps after you let go. Holding it longer turns the PS5 off. You have about 5 minutes.')],
       ['key-busy', quote('GarlicSaves’ key service didn’t answer in time.'),
-        para('The GarlicSaves consoles that work out the transfer keys were busy. Before the power prompt, Save Garage tries once more by itself. If that fails too, wait a minute and download again. Nothing is wrong with your PS5 or Save Garage.')],
+        para('The GarlicSaves consoles that work out the transfer keys were busy. Before the power prompt, Marty Saves tries once more by itself. If that fails too, wait a minute and download again. Nothing is wrong with your PS5 or Marty Saves.')],
       ['limited', quote('GarlicSaves is getting too many requests right now, so it is briefly limiting them.'),
-        para('GarlicSaves takes only so many requests a minute from each sign-in. Before the power prompt, Save Garage waits as long as GarlicSaves asks, about a minute, and tries once more by itself. If that is limited too, wait a minute and try again. Nothing is wrong with your PS5 or Save Garage.')],
+        para('GarlicSaves takes only so many requests a minute from each sign-in. Before the power prompt, Marty Saves waits as long as GarlicSaves asks, about a minute, and tries once more by itself. If that is limited too, wait a minute and try again. Nothing is wrong with your PS5 or Marty Saves.')],
       ['no-answer', quote('The PS5 didn’t answer.'), para('Go back to the PS5 home screen, make sure no other tool is using Data Transfer, and try again.')],
       ['unreadable', 'Some saves couldn’t be read',
-        para('GarlicSaves now and then sends back a damaged copy of a save. Save Garage asks for it again twice. Saves that are still damaged are left out. They stay on the PS5 as they are, and you can edit the other saves as usual. Downloading again later may help.')]]],
+        para('GarlicSaves now and then sends back a damaged copy of a save. Marty Saves asks for it again twice. Saves that are still damaged are left out. They stay on the PS5 as they are, and you can edit the other saves as usual. Downloading again later may help.')]]],
     ['edit', 'Editing', 'gauge', 0, [
       ['not-in-game', 'My edits don’t show when the game starts',
         para('Each save keeps its own values, and the game starts on the Autosave: it’s the one Continue loads. An edit to another save doesn’t show there.',
@@ -2550,7 +2550,7 @@
     ['send', 'Sending back', 'send', 1, [
       ['nw', 'Sending back fails with NW-102248-7, NW-102264-5 or NW-102265-6, or stops after “PS5 connected”',
         para('This is nearly always caused by the network on this computer or at home. Check these, in this order:') + howList(NW_CHECKS)
-        + para('Running Save Garage as administrator isn’t needed. Only adding the firewall rule needs an administrator PowerShell.', AGAIN)],
+        + para('Running Marty Saves as administrator isn’t needed. Only adding the firewall rule needs an administrator PowerShell.', AGAIN)],
       ['ipv6', quote('This transfer needs IPv6 on the local network.'),
         para('Some PS5 consoles fetch the save over IPv6, even when everything else uses IPv4. The page names the network adapter this computer uses for the PS5 and says how to turn IPv6 on for it. Nothing needs to change on the router.', AGAIN)],
       ['nothing', 'The PS5 says there’s nothing to transfer',
@@ -2561,13 +2561,13 @@
         howList([['Delete the GTA VI save on the PS5 again.', AFTER_DELETE], ['On the Send back step, click Put the originals back.', 'This swaps your untouched saves back in.'], ['Send the saves to the PS5 again.']])
         + para('Then try fewer edits, starting with ones labelled Tested on PS5.')]]],
     ['updates', 'Updates', 'refresh', 0, [
-      ['update', 'How do I update Save Garage?',
-        para('You don’t have to. Save Garage downloads new versions in the background, checks their signature and installs them the next time you start it. When an update is ready, Restart now at the bottom of the page installs it straight away.',
+      ['update', 'How do I update Marty Saves?',
+        para('You don’t have to. Marty Saves downloads new versions in the background, checks their signature and installs them the next time you start it. When an update is ready, Restart now at the bottom of the page installs it straight away.',
           'Updates never touch your saves, your backups or your sign-in. The version you have is shown at the bottom of the page.')],
       ['update-failed', 'The bottom of the page says “Update failed”',
-        para('Nothing changed, and Save Garage stays on the version you have. A download that didn’t finish or failed a check is tried again at the next check, or when you click Check for updates. The file update/update.log in the data folder says what happened.')],
+        para('Nothing changed, and Marty Saves stays on the version you have. A download that didn’t finish or failed a check is tried again at the next check, or when you click Check for updates. The file update/update.log in the data folder says what happened.')],
       ['github', quote('Couldn’t reach GitHub to check for updates.'),
-        para('Save Garage keeps working on the version you have. It checks again when it starts and every 6 hours, or when you click Check for updates.')]]]];
+        para('Marty Saves keeps working on the version you have. It checks again when it starts and every 6 hours, or when you click Check for updates.')]]]];
 
   function viewHelp() {
     const toc = HELP.map(([g, name, icon, flip]) => `<li><a href="#help-${g}">${ic(icon, flip)}<span>${name}</span></a></li>`).join('');
@@ -2696,20 +2696,20 @@
 
   // a PS5 asked for IPv6 data (issue #7) and the adapter carrying its connection has no link-local IPv6 address
   // (job.hint from upload_network_hint, PR #14): how to turn it on, for the computer's system. The upload keeps
-  // waiting, so the player can turn IPv6 on and pick Save Garage on the PS5 again.
+  // waiting, so the player can turn IPv6 on and pick Marty Saves on the PS5 again.
   function uploadNetworkHelp(hint) {
     if (hint?.code === 'ipv6_data_unreached') {
       return `<div class="callout ipv6" role="status"><strong>The PS5 connected, but the IPv6 data connection has not reached TCP port 1005.</strong>
         <div>Use the same home network on both devices. Check for guest Wi-Fi or client isolation.</div>
         ${hint.platform === 'win32' ? '<div>On Windows, see app/docs/transfer-network.md for the private-network firewall repair.</div>' : ''}
-        <div>Keep this page open. Search again on the PS5 and select Save Garage.</div>
+        <div>Keep this page open. Search again on the PS5 and select Marty Saves.</div>
         <div class="row">${helpLink('send', 'nw', 'More help')}</div></div>`;
     }
     if (hint?.code !== 'local_ipv6') return '';
     const steps = IPV6_HOW[hint.platform] || IPV6_HOW.linux;
     return `<div class="callout ipv6" role="status"><div><strong>This transfer needs IPv6 on the local network.</strong>
       ${hint.adapter ? `<div><span>Network adapter</span>: <b data-no-i18n>${esc(hint.adapter)}</b></div>` : ''}
-      <div>${esc(steps)}</div><div>Keep this page open. Search again on the PS5 and select Save Garage.</div>
+      <div>${esc(steps)}</div><div>Keep this page open. Search again on the PS5 and select Marty Saves.</div>
       <div class="row">${helpLink('send', 'ipv6', 'More help')}</div></div></div>`;
   }
 
@@ -2750,7 +2750,7 @@
               <div class="row">${job.accounts.map(a => `<button class="btn primary" data-act="choose-account" data-owner="${esc(a.id)}">${ic('user')}<span data-no-i18n>${esc(a.name)}</span></button>`).join('')}</div>
               <div class="detail">These accounts each have a GTA VI save on this PS5.</div></div>` : ''}
             ${uploadNetworkHelp(job.hint)}
-            ${job.hint === 'upload_no_files_yet' ? '<div class="callout" role="status"><strong>The PS5 ended the transfer session before the first save file finished.</strong><div>If the PS5 shows transfer progress, let it finish. Otherwise, open Data Transfer again on the receiving account, select Save Garage, then select User Data and start the transfer.</div><div class="row">' + helpLink('send', 'nothing', 'More help') + '</div></div>' : ''}
+            ${job.hint === 'upload_no_files_yet' ? '<div class="callout" role="status"><strong>The PS5 ended the transfer session before the first save file finished.</strong><div>If the PS5 shows transfer progress, let it finish. Otherwise, open Data Transfer again on the receiving account, select Marty Saves, then select User Data and start the transfer.</div><div class="row">' + helpLink('send', 'nothing', 'More help') + '</div></div>' : ''}
             ${['waiting_receipts', 'waiting_console', 'pair_waiting_console', 'connecting', 'key_retry', 'key_rate_wait', 'need_power', 'choose_account'].includes(job.stage) ? '<div class="row" style="margin-top:10px"><button class="link" data-act="cancel">Cancel</button></div>' : ''}
             ${serviceQueue(job)}${logBlock(job)}</div>`;
         } else if (job.status === 'error') {
@@ -3065,7 +3065,7 @@
     }
     if (a === 'signin-done') { S.manualView = null; S.signinFor = null; S.mainKey = ''; renderRoute(); renderMain(); renderJob(); renderPending(); main.focus(); return; }
     if (a === 'signout') {                      // forgets the key on this computer (config.json); refused while a task runs
-      if (!confirm(T('Sign out of GarlicSaves? Save Garage forgets its key on this computer, and you’ll need to sign in again to pair, download, save edits or send saves back.'))) return;
+      if (!confirm(T('Sign out of GarlicSaves? Marty Saves forgets its key on this computer, and you’ll need to sign in again to pair, download, save edits or send saves back.'))) return;
       act('/api/signout', {}, g => { if (S.state) S.state.garlic = g; S.signinFor = null; S.mainKey = ''; renderStatus(); renderRoute(); renderMain(); });
       return;
     }
@@ -3120,10 +3120,10 @@
       api('/api/update/check', {}).then(u => { if (S.state) { S.state.update = u; renderUpdate(); } }).catch(e => toast(ERR[e.code] || ERR.internal));
       return;
     }
-    if (a === 'update-restart') {               // Save Garage starts again and installs the update; refused while a task runs
+    if (a === 'update-restart') {               // Marty Saves starts again and installs the update; refused while a task runs
       if (running()) return;
       const unsaved = (S.state?.slots || []).some(x => editCount(draftOf(x.file), x.file) && dirty(x));
-      if (unsaved && !confirm(T('Restart Save Garage now? Edits you haven’t saved here are lost.'))) return;
+      if (unsaved && !confirm(T('Restart Marty Saves now? Edits you haven’t saved here are lost.'))) return;
       const from = S.state?.version, host = S.state?.console?.host || null;
       api('/api/update/restart', {}).then(() => { S.restartDrafts = {sig: S.sig, drafts: S.drafts, slot: S.slot}; S.restarting = {from, host, down: false, at: Date.now()}; renderUpdate(); renderStatus(); })
         .catch(e => toast(ERR[e.code] || ERR.internal));
@@ -3523,8 +3523,8 @@
     mast.addEventListener('pointerleave', () => aim(0));
   })();
   $('#quit').addEventListener('click', () => {
-    if (!confirm(T('Quit Save Garage? Edits you haven\u2019t saved here are lost.'))) return;
-    api('/api/quit', {}).then(() => { document.body.innerHTML = '<main id="main"><section class="title-card"><h1>Save Garage has closed</h1><p>You can close this tab.</p></section></main>'; })
+    if (!confirm(T('Quit Marty Saves? Edits you haven\u2019t saved here are lost.'))) return;
+    api('/api/quit', {}).then(() => { document.body.innerHTML = '<main id="main"><section class="title-card"><h1>Marty Saves has closed</h1><p>You can close this tab.</p></section></main>'; })
       .catch(e => toast(ERR[e.code] || ERR.internal));
   });
 
