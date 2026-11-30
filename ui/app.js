@@ -3626,14 +3626,5 @@
 
   // ------------------------------------------------------------ start
   api('/api/network', {}).catch(() => {});
-  const credit = $('#upstream-credit');
-  const creditKey = 'moonslot-upstream-credit-shown';
-  try {
-    if (!localStorage.getItem(creditKey)) {
-      credit.hidden = false;
-      localStorage.setItem(creditKey, '1');
-    }
-  } catch { credit.hidden = false; }
-  $('#dismiss-credit').addEventListener('click', () => { credit.hidden = true; });
   poll();
 })();

@@ -17,8 +17,8 @@ and any download that is open. If an edit doesn't load or the game says the save
 needs no re-encryption. The Data Transfer handshake itself still uses the GarlicSaves key relay.
 You never give this tool or anyone else your PSN login.
 
-Run from source: `scripts/run_from_source.bat` (Windows) or `scripts/run_from_source.sh`. This fork has no signed releases;
-the built-in updater points here and refuses anything unsigned.
+Run from source: `scripts/run_from_source.bat` (Windows) or `scripts/run_from_source.sh`. This fork has no signed releases,
+so update checks are turned off (`UPDATES` in `engine/app.py`).
 
 ---
 

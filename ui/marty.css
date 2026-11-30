@@ -179,3 +179,15 @@ input[type="checkbox"] { accent-color: #fa2889; }
   .round { padding: .4rem .7rem .4rem .45rem; }
   .round .lbl { overflow-wrap: normal; hyphens: none; }
 }
+
+/* ------------------------------------------------------------------ footer */
+.foot { display: grid; gap: .5rem; padding-top: var(--sg-space-5); }
+.foot-main { align-items: center; }
+.foot-brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--sg-text-2); font-size: .875rem; }
+.foot-brand img { border-radius: 5px; }
+.foot-brand b { color: var(--sg-text-1); font-weight: 700; letter-spacing: -0.02em; }
+.foot-actions .link { display: inline-flex; align-items: center; gap: .3rem; font-size: .8125rem; }
+.foot-actions .link .icon { width: .95rem; height: .95rem; }
+.foot p { margin: 0; max-width: 90ch; }
+.foot .legal { display: block; margin-top: 0; font-size: .6875rem; color: var(--sg-text-3); opacity: .85; }
+.foot .legal a { color: inherit; display: inline; }

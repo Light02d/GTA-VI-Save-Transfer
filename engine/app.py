@@ -167,6 +167,7 @@ def load_signin():
 # layout only shows that one is out.
 UPDATER = updater.Updater(VERSION, updater.detect(ROOT, VERSION, DESKTOP), proxy=G.proxy,
                           busy=lambda: JOB['status'] == 'running', auto=CFG.get('autoUpdate', True) is not False)
+UPDATES = False                                             # Marty Saves publishes no signed releases: no update checks
 RESTART = threading.Event()                                 # set by /api/update/restart: main() starts Save Garage again
 SRV = {'s': None}
 
@@ -2414,6 +2415,8 @@ def public_state(polling=False):
 
 def update_state():
     """state.update for the page (docs/API.md): the updater's status, plus whether Restart now can be used."""
+    if not UPDATES:
+        return None
     u = UPDATER.public()
     u['canRestart'] = u['status'] == 'ready' and JOB['status'] != 'running' and not RESTART.is_set()
     u['restarting'] = RESTART.is_set()
@@ -2843,7 +2846,8 @@ def main():
         threading.Thread(target=idle_watch, daemon=True).start()
     if open_ui:
         webbrowser.open(url)
-    UPDATER.start()
+    if UPDATES:
+        UPDATER.start()
     threading.Thread(target=prune_loop, daemon=True).start()
     srv.serve_forever()
     if RESTART.is_set():                           # Restart now: free the port, then start again (installs the update)
